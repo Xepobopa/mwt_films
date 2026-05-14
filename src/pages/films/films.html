@@ -1,8 +1,14 @@
-<mat-form-field>
-  <mat-label>Filter</mat-label>
-  <input matInput (keyup)="onFilter($event)">
-  <mat-hint>Search by substring</mat-hint>
-</mat-form-field>
+<div class="top-strip">
+  <mat-form-field>
+    <mat-label>Filter</mat-label>
+    <input matInput (keyup)="onFilter($event)">
+    <mat-hint>Search by substring</mat-hint>
+  </mat-form-field>
+  <button matFab extended [routerLink]="['/films/new']">
+    <mat-icon>add_box</mat-icon>
+    Create new
+  </button>
+</div>
 <table matSort mat-table [dataSource]="films()" multiTemplateDataRows (matSortChange)="onSortEvent($event)">
   <ng-container matColumnDef="id">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
@@ -39,6 +45,19 @@
         class="example-toggle-button"
         [class.example-toggle-button-expanded]="film == expandedFilm">
         <mat-icon>keyboard_arrow_down</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="edit">
+    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+    <td mat-cell *matCellDef="let film">
+      <button
+        matIconButton
+        aria-label="edit"
+        [routerLink]="['/films/edit', film.id]" 
+        (click)="$event.stopPropagation()"
+        type="button">
+        <mat-icon>edit</mat-icon>
       </button>
     </td>
   </ng-container>

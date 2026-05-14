@@ -1,0 +1,25 @@
+.container {
+  padding: 16px;
+}
+
+.form-wrapper {
+  gap: 16px;
+  display: flex;
+}
+
+.form-wrapper-column {
+  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  min-width: 508px;
+}
+
+.char_wrapper {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+mat-form-field {
+  padding-top: 5px;
+  padding-bottom: 5px
+}

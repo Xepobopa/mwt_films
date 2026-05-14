@@ -8,10 +8,11 @@ import { MatSort, Sort } from '@angular/material/sort';
 import { rxResource, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap, tap } from 'rxjs';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-films',
-  imports: [MaterialModule, MatProgressSpinnerModule],
+  imports: [MaterialModule, MatProgressSpinnerModule, RouterLink],
   templateUrl: './films.html',
   styleUrl: './films.scss',
   providers:[FilmsService] // vypýtame si, aby sa vytvoril service, ktorý nemá globálny charakter
@@ -34,7 +35,7 @@ export default class Films implements OnInit, AfterViewInit{
 
 //  columns = signal<string[]>(['id', 'nazov', 'rok']);
   columns = computed(() => this.loggedUser()
-    ? ['id', 'nazov', 'slovenskyNazov', 'rok', 'afi1998', 'afi2007','expand']
+    ? ['id', 'nazov', 'slovenskyNazov', 'rok', 'afi1998', 'afi2007','expand', 'edit']
     : ['id', 'nazov', 'rok']
   );
 
@@ -103,5 +104,9 @@ export default class Films implements OnInit, AfterViewInit{
     const searchValue = (event?.target.value as string).trim().toLocaleLowerCase();
     this.search.set(searchValue);
     this.paginator().firstPage();
+  }
+  
+  createFilm() {
+    console.log("slkdhfgkjdfhgkjdh fjkghdfhgjkdfjkfd")
   }
 }

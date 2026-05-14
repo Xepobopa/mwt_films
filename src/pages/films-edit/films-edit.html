@@ -1,0 +1,231 @@
+<div class="container">
+  <button mat-raised-button color="primary" [routerLink]="['/films']">
+    <mat-icon>arrow_back</mat-icon> Back
+  </button>
+
+  <h1>{{ filmModel().title || 'New Film' }}</h1>
+
+  <form class="form-wrapper" (submit)="$event.preventDefault()">
+    <div class="form-wrapper-column">
+      <fieldset>
+        <legend>Basic Information</legend>
+        <div class="row">
+          <mat-form-field appearance="outline" style="width: 100%">
+            <mat-label>Title</mat-label>
+            <input matInput [formField]="filmForm.title" />
+
+            @if (filmForm.title().invalid() && filmForm.title().touched()) {
+              <mat-error>{{ filmForm.title().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="row">
+          <mat-form-field appearance="outline" style="width: 100%">
+            <mat-label>Slovak Title</mat-label>
+            <input matInput [formField]="filmForm.slovakTitle" />
+
+            @if (filmForm.slovakTitle().invalid() && filmForm.slovakTitle().touched()) {
+              <mat-error>{{ filmForm.slovakTitle().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="row">
+          <mat-form-field appearance="outline" style="width: 100%">
+            <mat-label>Year</mat-label>
+            <input matInput type="number" [formField]="filmForm.year" />
+
+            @if (filmForm.year().invalid() && filmForm.year().touched()) {
+              <mat-error>{{ filmForm.year().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </fieldset>
+      
+      <fieldset>
+        <legend>Score</legend>
+        <div class="row">
+          <mat-form-field appearance="outline" style="width: 100%">
+            <mat-label>IMB ID</mat-label>
+            <input matInput [formField]="filmForm.imdbID" />
+
+            @if (filmForm.imdbID().invalid() && filmForm.imdbID().touched()) {
+              <mat-error>{{ filmForm.imdbID().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        
+        <legend>Ranking</legend>
+        @for (dir of filmModel().rankings; track dir.name; let i = $index) {
+        <div
+          class="list-item"
+          style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px"
+        >
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>Name</mat-label>
+            <input matInput [formField]="filmForm.rankings[i].name" />
+
+            @if (filmForm.rankings[i].name().invalid()) {
+              <mat-error>{{ filmForm.rankings[i].name().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>Order</mat-label>
+            <input matInput [formField]="filmForm.rankings[i].order" />
+
+            @if (filmForm.rankings[i].order().invalid() && filmForm.rankings[i].order().touched()) {
+              <mat-error>{{ filmForm.rankings[i].order().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+
+          <button mat-icon-button color="warn" type="button" (click)="removeScore(dir.name)">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+        }
+        <div style="margin-top: 8px">
+          <button mat-mini-fab color="primary" type="button" (click)="addScore()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Directors</legend>
+        @for (dir of filmModel().directors; track dir.id; let i = $index) {
+        <div
+          class="list-item"
+          style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px"
+        >
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>First Name</mat-label>
+            <input matInput [formField]="filmForm.directors[i].firstName" />
+
+            @if (filmForm.directors[i].firstName().invalid() && filmForm.directors[i].firstName().touched()) {
+              <mat-error>{{ filmForm.directors[i].firstName().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>Middle Name</mat-label>
+            <input matInput [formField]="filmForm.directors[i].middleName" />
+
+            @if (filmForm.directors[i].middleName().invalid() && filmForm.directors[i].middleName().touched()) {
+              <mat-error>{{ filmForm.directors[i].middleName().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>Last Name</mat-label>
+            <input matInput [formField]="filmForm.directors[i].lastName" />
+
+            @if (filmForm.directors[i].lastName().invalid() && filmForm.directors[i].lastName().touched()) {
+              <mat-error>{{ filmForm.directors[i].lastName().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+
+          <button mat-icon-button color="warn" type="button" (click)="removeDirector(dir.id)">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+        }
+
+        <div style="margin-top: 8px">
+          <button mat-mini-fab color="primary" type="button" (click)="addDirector()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </fieldset>
+
+      <div style="margin-top: 24px">
+        <button
+          mat-raised-button
+          color="primary"
+          class="save-btn"
+          [disabled]="!isFormValid()"
+          (click)="save()"
+        >
+          <mat-icon>save</mat-icon> Save Film
+        </button>
+      </div>
+    </div>
+
+    <fieldset class="char_wrapper">
+      <legend>Characters & Actors</legend>
+      <button
+        mat-stroked-button
+        color="primary"
+        type="button"
+        (click)="addCharacter()"
+        style="width: 100%; margin-top: 8px; margin-bottom: 16px"
+      >
+        <mat-icon>add</mat-icon> Add Character
+      </button>
+
+      @for (char of filmModel().characters; track $index) {
+
+      <mat-card class="character-card" style="margin-bottom: 16px; padding: 16px">
+        <div class="char-info" style="display: flex; gap: 16px">
+          <mat-form-field appearance="outline" style="flex: 2">
+            <mat-label>Character Name</mat-label>
+            <input matInput [formField]="filmForm.characters[$index].characterName" />
+
+            @if (filmForm.characters[$index].characterName().invalid() && filmForm.characters[$index].characterName().touched()) {
+              <mat-error>{{ filmForm.characters[$index].characterName().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>Importance</mat-label>
+            <select matNativeControl [formField]="filmForm.characters[$index].importance">
+              <option value="hlavná postava">Hlavná</option>
+              <option value="vedľajšia postava">Vedľajšia</option>
+            </select>
+
+            @if (filmForm.characters[$index].importance().invalid() && filmForm.characters[$index].importance().touched()) {
+              <mat-error>{{ filmForm.characters[$index].importance().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="actor-info" style="display: flex; gap: 16px; align-items: center">
+          <span style="min-width: 50px; color: gray">Actor:</span>
+
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>First Name</mat-label>
+            <input matInput [formField]="filmForm.characters[$index].actor.firstName" />
+
+            @if (filmForm.characters[$index].actor.firstName().invalid() && filmForm.characters[$index].actor.firstName().touched()) {
+              <mat-error>{{ filmForm.characters[$index].actor.firstName().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" style="flex: 1">
+            <mat-label>Last Name</mat-label>
+            <input matInput [formField]="filmForm.characters[$index].actor.lastName" />
+
+            @if (filmForm.characters[$index].actor.lastName().invalid() && filmForm.characters[$index].actor.lastName().touched()) {
+              <mat-error>{{ filmForm.characters[$index].actor.lastName().errors()[0].message }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-card-actions align="end">
+          <button
+            mat-button
+            color="warn"
+            type="button"
+            (click)="removeCharacter($index)"
+            class="delete-btn"
+          >
+            <mat-icon>delete</mat-icon> Remove
+          </button>
+        </mat-card-actions>
+      </mat-card>
+
+      } @empty {
+      <p style="color: gray; font-style: italic">No characters added yet.</p>
+      }
+    </fieldset>
+  </form>
+</div>

@@ -35,6 +35,24 @@ export const routes: Routes = [
       withRequestsMadeViaParent()
     )],
   },
+  {path: 'films/new',
+    loadComponent: () => import('../pages/films-edit/films-edit'),
+    canActivate: [authGuard],
+    // canDeactivate: [canDeactivateGuard],
+    providers: [provideHttpClient(
+      withInterceptors([authInterceptor]),
+      withRequestsMadeViaParent()
+    )],
+  },
+  {path: 'films/edit/:id',
+    loadComponent: () => import('../pages/films-edit/films-edit'),
+    canActivate: [authGuard],
+    // canDeactivate: [canDeactivateGuard],
+    providers: [provideHttpClient(
+      withInterceptors([authInterceptor]),
+      withRequestsMadeViaParent()
+    )],
+  },
   { path: 'chat', loadComponent: () => import('../pages/chat/chat').then(c => c.Chat)},
   {path: '', redirectTo:'/login', pathMatch: 'full'},
   {path: '**', component: PageNotFound}
